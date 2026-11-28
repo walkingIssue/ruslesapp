@@ -28,7 +28,12 @@ using System.Security.Claims;
 var builder = WebApplication.CreateBuilder(args);
 var isDevelopment = builder.Environment.IsDevelopment();
 
-builder.Services.AddRustlesPositionResolutionPipeline();
+var localDirectory = builder.Configuration.GetValue<bool>("Development:Local")
+    ? LocalDevelopment.Configure(builder) : null;
+if (builder.Configuration["Development:Initialize"] is not null && localDirectory is null)
+    throw new InvalidOperationException("Database initialization requires explicit local development mode.");
+builder.Services.AddRustlesPositionResolutionPipeline(
+    rasterPath: localDirectory is null ? null : Path.Combine(localDirectory, "municipalities-100m.tif"));
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -91,7 +96,11 @@ builder.Services.AddSignalR();
 builder.WebHost.UseStaticWebAssets();
 var app = builder.Build();
 
-await app.SeedTrustedTester();
+if (builder.Configuration["Development:Initialize"] is { } initializeMode)
+{
+    await LocalDevelopment.InitializeAsync(app, localDirectory!, initializeMode);
+    return;
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -106,7 +115,7 @@ else
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
+if (!isDevelopment) app.UseHttpsRedirection();
 
 app.UseForwardedHeaders();
 app.UseAuthentication();
@@ -128,37 +137,6 @@ app.MapMunicipalityModerationEndpoints();
 app.MapHub<MunicipalityHub>("/hubs/municipality");
 
 app.Run();
-
-
-
-public class TrustedTesterManager
-{
-    readonly IServiceProvider _provider;
-    public TrustedTesterManager(IServiceProvider provider)
-    {
-        _provider = provider;
-    }
-    public async Task SeedTesterAccount()
-    {
-        using var scope = _provider.CreateAsyncScope();
-
-        var roleManger = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        var exists = await roleManger.FindByNameAsync("TrustedTester");
-        if(exists is null)
-            await roleManger.CreateAsync(new IdentityRole("TrustedTester"));
-    }
-}
-
-public static class TrustedTesterSeed
-{
-    public static async Task SeedTrustedTester(this WebApplication app)
-    {
-        var scope = app.Services.CreateScope();
-        var testers = new TrustedTesterManager(scope.ServiceProvider);
-
-        await testers.SeedTesterAccount();
-    }
-}
 
 
 

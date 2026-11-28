@@ -69,3 +69,6 @@ docs-closeout-output/
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# Isolated development database, raster and launcher lock
+**/.dev/

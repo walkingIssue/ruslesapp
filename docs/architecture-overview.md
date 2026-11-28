@@ -1,47 +1,17 @@
-# Rustles Architecture Overview
+# Architecture overview
 
-This describes the repo as it exists today. It does not assume the intended integrations are finished.
+The active host is `rustles_platform/rustles_platform` (.NET 10). It serves the Blazor WebAssembly client, account pages, API endpoints and `/hubs/municipality` SignalR hub in one process.
 
-## At a glance
-
-Rustles is split into five .NET projects:
-
-- `rustles.application`: a MAUI host for desktop and mobile.
-- `rustles.application.Shared`: shared Blazor UI, routes, layout, and static assets.
-- `rustles.application.Web`: an ASP.NET Core host for the shared UI.
-- `rustles.core`: the real center of gravity today, holding domain models and the geospatial resolution pipeline.
-- `rustles.Infrastructure`: an EF Core data layer with entity models and a `DbContext`.
-
-## Current dependency map
-
-```mermaid
-graph LR
-    Maui["rustles.application"] --> Shared["rustles.application.Shared"]
-    Web["rustles.application.Web"] --> Shared
-    Core["rustles.core"]
-    Infra["rustles.Infrastructure"]
+```text
+Platform server -> Platform client -> shared contracts
+               -> Infrastructure (SQLite + Identity + EF migrations)
+               -> Core (GDAL municipality resolution + background workers)
 ```
 
-The important detail is that the app hosts are not wired into `rustles.core` or `rustles.Infrastructure` yet. The solution is organized as if those connections will exist, but the compile-time references are still mostly separate.
+The server registers the geospatial pipeline and municipality dispatcher, Identity cookies/roles, SMTP sender, rate limits, and persistent chat services. Infrastructure stores users, consent/policy records, messages, replies, reactions and moderation records. Core resolves coordinates using a municipality raster and GeoPackage.
 
-## Intended shape
+`dev.sh` builds this dependency tree, initializes an isolated local SQLite database, prepares a cached development raster, starts Mailpit, and runs the server. SQLite runs in process. There is no separate frontend server or database container.
 
-The code strongly suggests this flow:
+`rustles.application` contains the earlier MAUI/shared/web hosts; the root app and `core` are older scaffolding. They are not required for active web development. Their detailed architecture notes are historical references, not the current platform map.
 
-1. A UI host accepts user input.
-2. `rustles.core` resolves positions, rooms, and municipality data.
-3. `rustles.Infrastructure` persists users, rooms, messages, and positions.
-4. The UI renders the result back to the user.
-
-That is a sensible layered direction. The repo just is not fully there yet.
-
-## Current maturity
-
-- The app layer is mostly template scaffolding.
-- The core project contains the most domain-specific thinking.
-- The infrastructure project is a starter persistence layer, not a finished one.
-- Several classes, interfaces, and async paths are still placeholders.
-
-## Bottom line
-
-The architecture has a clear intended split between host, domain, and persistence. The current codebase is better described as an early architecture skeleton with one substantial prototype module inside `rustles.core`.
+The current UI is still the existing chat implementation. The [attention-based room concept](chat-room-direction.md) describes future work.
