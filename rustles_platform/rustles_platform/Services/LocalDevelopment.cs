@@ -76,9 +76,15 @@ public static class LocalDevelopment
             throw new InvalidOperationException(string.Join("; ", result.Errors.Select(error => error.Description)));
     }
 
+    public static string RasterPath(string directory)
+    {
+        var original = Path.Combine(AppContext.BaseDirectory, "Assets", "Municipality_5m_3006.tif");
+        return File.Exists(original) ? original : Path.Combine(directory, "municipalities-100m.tif");
+    }
+
     private static void PrepareRaster(string directory)
     {
-        var path = Path.Combine(directory, "municipalities-100m.tif");
+        var path = RasterPath(directory);
         if (File.Exists(path)) return;
         Console.WriteLine("Preparing a 100m development municipality raster (cached for later launches)...");
         GdalBase.ConfigureAll();

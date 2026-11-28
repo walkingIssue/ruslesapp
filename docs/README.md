@@ -11,7 +11,7 @@ Start with the [root README](../README.md) for launching and testing, then read 
 
 ## Historical and specialist references
 
-The detailed `architecture-rustles-application*` notes describe the earlier hosts, not the active `rustles_platform` application. Core/infrastructure notes, engineering scorecards and broader capability plans are snapshots, not ongoing checklists. Geospatial design, ADRs and benchmarks remain useful background, but some depend on an external scratch project and uncommitted 5m rasters. The launcher's 100m development raster is not equivalent to those benchmark inputs.
+The detailed `architecture-rustles-application*` notes describe the earlier hosts, not the active `rustles_platform` application. Core/infrastructure notes, engineering scorecards and broader capability plans are snapshots, not ongoing checklists. Geospatial design, ADRs and benchmarks remain useful background, but some depend on an external scratch project and uncommitted 5m rasters. The launcher prefers an installed original 5m raster; its generated 100m fallback is not equivalent to those benchmark inputs.
 
 Privacy, operational-policy and terms documents remain **drafts**, not approved public policy. Existing devlog entries and templates are retained as historical content; nothing in this repository automatically publishes them.
 

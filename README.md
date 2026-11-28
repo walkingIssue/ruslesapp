@@ -21,7 +21,9 @@ The launcher restores/builds the active platform (including TypeScript), prepare
 
 **Default launch deletes only the dedicated development database** at `rustles_platform/rustles_platform/.dev/rustles.db`. `--no-seed` preserves it; on a fresh checkout it creates an empty migrated database. The launcher overrides connection settings, binds services to loopback, and refuses concurrent launches in the same checkout. Mail is temporary and disappears when the launcher stops.
 
-The ignored `.dev/municipalities-100m.tif` is generated once from the committed GeoPackage. This coarse development raster makes checkout setup practical; it is not the 5m raster used in earlier benchmarks and is unsuitable for validating precise municipal borders. The normal application configuration still expects the original 5m asset. Geodata is not deleted when reseeding.
+If you have the original `Municipality_5m_3006.tif`, copy it into `rustles.core/Assets/`. The build copies it into the app output and the launcher prefers it automatically, even if a coarse raster was generated previously. The raster remains git-ignored. The municipality GeoPackage is already committed.
+
+Without that asset, the ignored `.dev/municipalities-100m.tif` is generated once from the committed GeoPackage. This coarse fallback makes a fresh checkout practical, but is unsuitable for validating precise municipal borders or reproducing the 5m benchmarks. Startup logs identify the selected raster. Geodata is not deleted when reseeding.
 
 ## Check changes
 

@@ -33,7 +33,7 @@ var localDirectory = builder.Configuration.GetValue<bool>("Development:Local")
 if (builder.Configuration["Development:Initialize"] is not null && localDirectory is null)
     throw new InvalidOperationException("Database initialization requires explicit local development mode.");
 builder.Services.AddRustlesPositionResolutionPipeline(
-    rasterPath: localDirectory is null ? null : Path.Combine(localDirectory, "municipalities-100m.tif"));
+    rasterPath: localDirectory is null ? null : LocalDevelopment.RasterPath(localDirectory));
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -95,6 +95,8 @@ builder.Services.AddSignalR();
 
 builder.WebHost.UseStaticWebAssets();
 var app = builder.Build();
+if (localDirectory is not null)
+    app.Logger.LogInformation("Local municipality raster: {RasterPath}", LocalDevelopment.RasterPath(localDirectory));
 
 if (builder.Configuration["Development:Initialize"] is { } initializeMode)
 {
