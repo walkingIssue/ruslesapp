@@ -1,0 +1,128 @@
+.transcript-entry {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.entry-body {
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #7093a2;
+  border-radius: 0.8rem;
+  background: #234453;
+  box-shadow: 0 3px 10px #0003;
+}
+
+.is-own .entry-body {
+  background: #294a58;
+  border-color: #b6a578;
+}
+
+.transcript-entry header {
+  margin-bottom: 0.2rem;
+  line-height: 1;
+}
+
+.transcript-entry header strong {
+  color: #c4dce6;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.transcript-entry p {
+  color: #fff5e4;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.reply-link {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.15rem 0.4rem;
+  margin-bottom: 0.35rem;
+  text-align: left;
+  border: 0;
+  border-left: 2px solid #dfbe79;
+  background: transparent;
+  color: #c4dce6;
+}
+
+.reply-link span {
+  color: #f0d59d;
+  font-size: 0.7rem;
+}
+
+.reply-link small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+  font-size: 0.65rem;
+}
+
+.reaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+}
+
+.reaction-row button {
+  min-height: 1.5rem;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: #d2e1e7;
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.reaction-row button:hover {
+  background: #ffffff18;
+}
+
+.reaction-pill {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  color: #f0d59d !important;
+}
+
+.reaction-picker,
+.moderation-menu {
+  display: inline-block;
+}
+
+summary {
+  padding: 0 0.3rem;
+  color: #d2e1e7;
+  cursor: pointer;
+  list-style: none;
+}
+
+details[open] {
+  display: inline-flex;
+}
+
+details[open] summary {
+  display: inline-block;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.moderation-action.is-danger:hover {
+  color: #ffc0b4;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

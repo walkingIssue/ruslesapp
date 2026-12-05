@@ -1,4 +1,5 @@
-﻿@implements IDisposable
+@using rustles_platform.Client.Features.Chat.Components
+@implements IDisposable
 
 @inject NavigationManager NavigationManager
 
@@ -10,7 +11,7 @@
 
 <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+<div class="nav-scrollable" onclick="if(event.target.closest('a')) document.querySelector('.navbar-toggler').checked = false">
     <nav class="nav flex-column">
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="municipality/chat" Match="NavLinkMatch.All">
@@ -27,6 +28,11 @@
                 <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Terms
             </NavLink>
         </div>
+
+        @if (currentUrl?.StartsWith("municipality/chat", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            <div class="tester-menu"><TrustedTesterSwitch /></div>
+        }
 
         <AuthorizeView>
             <Authorized>

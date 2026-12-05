@@ -1,0 +1,35 @@
+.transcript,
+.transcript.is-scrollable {
+  flex: 1;
+  min-height: 12rem;
+  display: block;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a3b5be40 transparent;
+}
+
+.room-field {
+  position: relative;
+  min-height: 100%;
+}
+
+.room-message {
+  position: absolute;
+  width: max-content;
+  max-width: min(17rem, calc(100% - 16px));
+}
+
+.room-message:focus-within {
+  z-index: 2;
+}
+
+.empty-transcript {
+  place-self: center center;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-title {
+  color: var(--heading);
+  font-size: 1.4rem;
+}

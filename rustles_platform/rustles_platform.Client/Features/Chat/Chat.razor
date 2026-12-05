@@ -1,0 +1,56 @@
+@page "/municipality/chat"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@implements IAsyncDisposable
+
+<PageTitle>Rustles · Chat</PageTitle>
+
+<div class="munip-page">
+    <div class="munip-shell">
+        <section class="conversation-stage">
+            <section class="conversation-card @(HasLiveShell ? "is-live" : "is-locked")">
+                <header class="room-header">
+                    <span class="room-brand">rustles</span>
+                    <h1>Around you · @(Messages.MunicipalityName ?? "Finding your room")</h1>
+                    <span class="room-status @GetToneClass()" role="status">@GetPhaseLabel()</span>
+                </header>
+                @if (ShowRecoveryActions || _phase == ChatPhase.Reconnecting)
+                {
+                    <div class="room-notice" role="status">
+                        <span>@_connectionHint</span>
+                        @if (ShowRecoveryActions)
+                        {
+                            <button class="secondary-action" @onclick="ReloadExperience">Try again</button>
+                        }
+                    </div>
+                }
+
+                @if (_chatNotice is not null)
+                {
+                    <div class="room-notice" role="alert">@_chatNotice</div>
+                }
+                @if (!HasLiveShell)
+                {
+                    <div class="state-panel">
+                        <div class="state-orb"></div>
+                        <div class="state-copy">
+                            <p class="state-kicker">Flow status</p>
+                            <h3>@_headline</h3>
+                            <p>@_detail</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <ChatSpotlight Entries="Messages.Pinned" SelectReply="FocusReplyTarget" />
+                    <ChatRoomCanvas Entries="Messages.Visible" IsHydrating="_isHydrating"
+                                    CanModerate="_canModerate" ReactionSelected="HandleReactionSelectedAsync"
+                                    StartReply="StartReply" FocusReplyTarget="FocusReplyTarget"
+                                    DeleteMessage="DeleteMessageAsync" BanAuthor="BanAuthorAsync" />
+                }
+                <ChatComposer @bind-Value="_draft" ReplyTarget="Messages.ReplyTarget"
+                              CanCompose="CanCompose" IsSending="_isSending" Placeholder="@GetComposerPlaceholder()"
+                              Send="SendDraftAsync" CancelReply="ClearReplyTarget" />
+            </section>
+        </section>
+    </div>
+</div>

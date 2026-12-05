@@ -1,0 +1,224 @@
+.account-shell {
+  min-height: 100dvh;
+  background: #0b202c;
+  color: #f3ead8;
+  padding: 24px clamp(16px, 5vw, 72px);
+  font-family: system-ui, sans-serif;
+}
+
+.account-header {
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.account-brand {
+  font-family: Georgia, serif;
+  font-size: 2.1rem;
+}
+
+.account-card {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(20px, 4vw, 48px);
+  background: #142f3d;
+  border: 1px solid #35505d;
+  border-radius: 20px;
+}
+
+.account-footer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px;
+}
+
+.account-shell ::deep a {
+  color: #f1c879;
+  text-underline-offset: 4px;
+}
+
+.account-shell ::deep h1 {
+  font:
+    2.3rem/1.15 Georgia,
+    serif;
+  margin-bottom: 24px;
+  color: #f3ead8;
+}
+
+.account-shell ::deep h2 {
+  font:
+    1.35rem/1.3 Georgia,
+    serif;
+  color: #f3ead8;
+}
+
+.account-shell ::deep h3 {
+  font:
+    1.15rem/1.4 system-ui,
+    sans-serif;
+  color: #f3ead8;
+}
+
+.account-shell ::deep p {
+  line-height: 1.6;
+}
+
+.account-shell ::deep .row > [class*="col-"] {
+  width: 100%;
+}
+
+.account-shell ::deep .form-control,
+.account-shell ::deep .form-select {
+  background: #0b202c;
+  border-color: #55707d;
+  color: #f3ead8;
+  border-radius: 10px;
+}
+
+.account-shell ::deep .form-control:focus {
+  border-color: #f1c879;
+  box-shadow: 0 0 0 3px #f1c87930;
+}
+
+.account-shell ::deep .form-control:disabled {
+  background: #263e49;
+  color: #c2cdd0;
+}
+
+.account-shell ::deep .form-floating > label,
+.account-shell ::deep .text-secondary {
+  color: #bdcbd0 !important;
+}
+
+.account-shell ::deep .form-floating > label::after {
+  background: #0b202c !important;
+}
+
+.account-shell ::deep .btn {
+  border-radius: 10px;
+  padding: 10px 18px;
+}
+
+.account-shell ::deep .btn-primary {
+  background: #f1c879;
+  border-color: #f1c879;
+  color: #172a32;
+  font-weight: 650;
+}
+
+.account-shell ::deep .btn-primary:hover {
+  background: #ffdc9c;
+}
+
+.account-shell ::deep .btn-secondary {
+  background: #2d4b59;
+  border-color: #55707d;
+  color: #f3ead8;
+}
+
+.account-shell ::deep .btn-link {
+  color: #f1c879;
+}
+
+.account-shell ::deep .btn-danger {
+  background: #8d3441;
+  border-color: #ca6575;
+  color: #fff;
+}
+
+.account-shell ::deep .text-danger,
+.account-shell ::deep .validation-message {
+  color: #ffacb4 !important;
+}
+
+.account-shell ::deep .alert {
+  border-radius: 10px;
+}
+
+.account-shell ::deep .alert-danger {
+  background: #432a35;
+  color: #ffc5cb;
+  border-color: #9c5363;
+}
+
+.account-shell ::deep .alert-success {
+  background: #203f3e;
+  color: #b6e5d3;
+  border-color: #527d70;
+}
+
+.account-shell ::deep .alert-warning {
+  background: #433c28;
+  color: #f5dfa7;
+  border-color: #897440;
+}
+
+.account-shell ::deep .nav-pills .nav-link.active {
+  background: #f1c879;
+  color: #172a32;
+}
+
+.account-shell ::deep .nav-link {
+  border-radius: 8px;
+}
+
+.account-shell ::deep .manage-grid {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.account-shell ::deep .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #f3ead8;
+  --bs-table-border-color: #55707d;
+}
+
+.account-shell ::deep code {
+  color: #f1c879;
+  overflow-wrap: anywhere;
+}
+
+.account-shell ::deep :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #f1c879;
+  outline-offset: 4px;
+}
+
+@media (width <= 640px) {
+  .account-header {
+    margin-bottom: 24px;
+  }
+
+  .account-shell ::deep .manage-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .account-shell ::deep .manage-grid .nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+.account-shell ::deep .form-floating > .form-control::placeholder {
+  color: transparent;
+}
+
+.account-shell ::deep .form-floating > .form-control:focus::placeholder {
+  color: #bdcbd0;
+}
+
+.account-shell ::deep .registration-acknowledgement {
+  background: #0b202c;
+  border-color: #55707d;
+}
+
+.account-shell ::deep .form-check-input:checked {
+  background-color: #a27d38;
+  border-color: #f1c879;
+}

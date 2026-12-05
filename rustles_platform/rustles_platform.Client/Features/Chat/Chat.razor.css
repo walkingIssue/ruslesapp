@@ -1,0 +1,150 @@
+.munip-page {
+  --bg: #0b202c;
+  --text: #eee9dd;
+  --heading: #f5efdf;
+  --muted: #a3b5be;
+  --line: #ffffff12;
+  --brand: #dfbe79;
+  --brand-strong: #dfbe79;
+  --danger: #e9a89b;
+
+  min-height: 100dvh;
+  padding: 1rem 4.5rem;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.munip-shell {
+  max-width: 1280px;
+  margin: auto;
+}
+
+.conversation-card {
+  height: calc(100dvh - 2rem);
+  min-height: 48rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0 1.4rem;
+}
+
+.room-brand {
+  color: var(--brand);
+  font:
+    1.9rem Georgia,
+    serif;
+}
+
+.room-header h1 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--heading);
+}
+
+.room-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.tone-danger {
+  color: var(--danger);
+}
+
+.room-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.7rem;
+  color: var(--muted);
+}
+
+.state-panel {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.state-copy {
+  max-width: 32rem;
+}
+
+.state-copy h3 {
+  color: var(--heading);
+  font-size: 1.8rem;
+}
+
+.state-copy p {
+  color: var(--muted);
+}
+
+.state-orb {
+  display: none;
+}
+
+::deep button {
+  cursor: pointer;
+}
+
+::deep button:disabled,
+::deep textarea:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+::deep button:focus-visible,
+::deep textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+@media (width <= 760px) {
+  .munip-page {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .conversation-card {
+    height: calc(100dvh - 1rem);
+    min-height: 40rem;
+  }
+
+  .room-header {
+    padding-left: 3.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-height: 4rem;
+  }
+
+  .room-brand {
+    font-size: 1.4rem;
+  }
+
+  .room-header h1 {
+    font-size: 0.95rem;
+    text-align: right;
+  }
+
+  .room-status {
+    width: 100%;
+    text-align: right;
+  }
+}
+
+.secondary-action {
+  border: 1px solid var(--brand);
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--brand);
+}

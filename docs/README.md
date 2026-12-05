@@ -2,7 +2,7 @@
 
 Start with the [root README](../README.md) for launching and testing, then read only what the task needs:
 
-- [Architecture overview](architecture-overview.md): current platform and dependencies.
+- [Architecture guide](architecture/README.md): five-minute ticket map, runtime flows, and file/class catalogs.
 - [Chat persistence and moderation](municipality-chat-reactions-pinning-and-replies.md): existing messages, replies and reactions.
 - [Chat room direction](chat-room-direction.md): proposed next UI, not implemented.
 - [Mail configuration](mail-sender-configuration.md): SMTP integration; local setup uses Mailpit.
