@@ -1,14 +1,15 @@
-using Microsoft.AspNetCore.Components.Forms;
+using rustles_platform.Client.Shared.Http;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.AspNetCore.SignalR.Client;
 
-using rustles_platform.Client.Pages.Municipality.Services.Abstractions;
-using rustles_platform.Client.Pages.Municipality.Services.Api;
-using rustles_platform.Client.Pages.Municipality.Services.ChatSession;
-using rustles_platform.Client.Pages.Municipality.Services.Geolocation;
+using rustles_platform.Client.Features.Chat.Services.Abstractions;
+using rustles_platform.Client.Features.Chat.Services.Api;
+using rustles_platform.Client.Features.Chat.Services.ChatSession;
+using rustles_platform.Client.Features.Chat.Services.Geolocation;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
+builder.Services.AddScoped<AuthenticatedApi>();
 builder.Services.AddAuthorizationCore();
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthenticationStateDeserialization();

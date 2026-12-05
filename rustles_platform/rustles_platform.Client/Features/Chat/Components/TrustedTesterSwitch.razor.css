@@ -1,0 +1,64 @@
+.tester-card {
+  margin: 0.75rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffffff18;
+  color: #eee9dd;
+  font:
+    0.85rem "Segoe UI",
+    sans-serif;
+}
+
+.tester-copy {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tester-kicker {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #dfbe79;
+}
+
+.tester-copy p,
+.tester-current,
+.tester-status {
+  color: #a3b5be;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.tester-controls {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tester-controls ::deep input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid #a3b5be40;
+  background: #ffffff08;
+  color: #eee9dd;
+}
+
+.tester-action {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #dfbe7950;
+  background: transparent;
+  color: #dfbe79;
+}
+
+.tester-action:disabled {
+  opacity: 0.5;
+}
+
+.tester-status.is-error {
+  color: #e9a89b;
+}
+
+.tester-current {
+  margin-top: 0.5rem;
+}

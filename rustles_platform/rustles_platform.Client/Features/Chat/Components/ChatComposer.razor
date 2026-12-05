@@ -1,0 +1,49 @@
+<section class="composer-card">
+    @if (ReplyTarget is not null)
+    {
+        <div class="composer-reply-context">
+            <div>
+                <span>Replying to @ReplyTarget.Title</span>
+                <p>@ReplyTarget.Body</p>
+            </div>
+            <button type="button" @onclick="CancelReply">Cancel</button>
+        </div>
+    }
+    <label class="composer-label" for="munip-compose">Say something local</label>
+    <textarea id="munip-compose"
+              class="composer-input"
+              value="@Value"
+              @oninput="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)"
+              disabled="@(!CanCompose)"
+              maxlength="500"
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();document.getElementById('munip-send')?.click();}"
+              placeholder="@Placeholder"></textarea>
+
+    <div class="composer-footer">
+        <div class="composer-meta">
+            <span class="composer-state">@StateText</span>
+            <span class="composer-count">@Value.Length / 500</span>
+            <span class="composer-shortcut">Enter sends. Shift+Enter keeps the line open.</span>
+        </div>
+
+        <button class="send-action"
+                id="munip-send"
+                @onclick="Send"
+                disabled="@(!CanSend)">
+            @(IsSending ? "Sending..." : "Send")
+        </button>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public ChatTranscriptEntry? ReplyTarget { get; set; }
+    [Parameter] public bool CanCompose { get; set; }
+    [Parameter] public bool IsSending { get; set; }
+    [Parameter] public string Placeholder { get; set; } = string.Empty;
+    [Parameter] public EventCallback Send { get; set; }
+    [Parameter] public EventCallback CancelReply { get; set; }
+    private bool CanSend => CanCompose && !string.IsNullOrWhiteSpace(Value);
+    private string StateText => IsSending ? "Sending" : CanCompose ? "Connected" : "Waiting for connection";
+}

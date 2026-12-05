@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: bash -n dev.sh
+      - run: npm ci && npm run lint && npm test
+        working-directory: rustles_platform/rustles_platform.Client
+      - run: python3 scripts/check-architecture.py
+      - run: bash -n dev.sh stop.sh
       - run: dotnet test rustles_platform.tests/rustles_platform.tests.csproj --configuration Release
       - run: dotnet test rustles.core.tests/rustles.core.tests.csproj --configuration Release

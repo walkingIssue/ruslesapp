@@ -10,6 +10,7 @@ On Linux (or WSL), install the .NET 10 SDK, Node.js/npm, Bash, curl, util-linux 
 ./dev.sh             # reset the local database and seed sample data
 ./dev.sh -ns         # preserve data; apply migrations without seeding
 ./dev.sh --no-seed   # same as -ns
+./stop.sh            # stop all development services for this checkout
 ```
 
 The launcher restores/builds the active platform (including TypeScript), prepares geodata, applies EF migrations, starts Mailpit and the web server, and waits for readiness. Ctrl-C stops its server and mail container. Initial setup requires internet access for NuGet, npm and the Mailpit image.
@@ -44,3 +45,13 @@ The web build invokes npm automatically. Restart `dev.sh --no-seed` after code e
 - `rustles.application`, root `rustles_solution.csproj`, and `core`: older hosts/prototypes; not required by the launcher.
 
 See [docs](docs/README.md) for the reduced reading path and historical references. CI builds and tests; AI documentation reviews, generated publishing PRs and website dispatches have been retired. There is no supported production deployment script. Deployment will be designed again after the next feature/integration work.
+
+## Code navigation and frontend checks
+
+Start with the [architecture guide](docs/architecture/README.md) for a ticket-to-code map and file/class responsibilities. Run `npm run lint` and `npm test` in `rustles_platform/rustles_platform.Client`; run `python3 scripts/check-architecture.py` from the repository root.
+
+### Stopping services
+
+Run `./stop.sh` from this checkout (or invoke it by absolute path). It stops the launcher, .NET servers/previews, Node/npm workers and their children, then removes this checkout’s labeled Podman/Docker containers. It allows five seconds for graceful process shutdown before forcing exit. The SQLite database is preserved; temporary container data such as captured mail is removed. Python 3 is required. Repeating the command is safe.
+
+Every new background service, preview, worker or supporting container must be added to `stop.sh` in the same change that introduces it. Launch processes from within this checkout; extend its process selection for additional runtimes. Label containers `dev.rustles.checkout=<absolute checkout path>` (as `dev.sh` does). Do not stop services by port alone or use broad system-wide process matches. Verify the stop command leaves no project services running.

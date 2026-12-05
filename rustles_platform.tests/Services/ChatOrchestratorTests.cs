@@ -1,11 +1,11 @@
 using Moq;
 
 using rustles.contracts;
-using rustles_platform.Client.Pages.Municipality.DTOs;
-using rustles_platform.Client.Pages.Municipality.Services.Abstractions;
-using rustles_platform.Client.Pages.Municipality.Services.Api;
-using rustles_platform.Client.Pages.Municipality.Services.ChatSession;
-using rustles_platform.Client.Pages.Municipality.Services.Geolocation;
+using rustles_platform.Client.Features.Chat.DTOs;
+using rustles_platform.Client.Features.Chat.Services.Abstractions;
+using rustles_platform.Client.Features.Chat.Services.Api;
+using rustles_platform.Client.Features.Chat.Services.ChatSession;
+using rustles_platform.Client.Features.Chat.Services.Geolocation;
 
 namespace rustles_platform.tests.Services;
 

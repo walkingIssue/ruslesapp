@@ -1,0 +1,61 @@
+.pinned-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem 1rem;
+}
+
+.pinned-message {
+  flex: 1 1 26rem;
+  max-width: 48rem;
+  display: grid;
+  align-content: center;
+  gap: 0.6rem;
+  min-height: 7rem;
+  padding: 0.7rem 1.4rem;
+  text-align: center;
+  border: 1px solid #98855f;
+  border-radius: 1.5rem;
+  background: #273d42;
+  color: var(--text);
+}
+
+.pinned-kicker {
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.65rem;
+}
+
+.pinned-message strong {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pinned-body {
+  font-size: clamp(1.5rem, 2.8vw, 2.65rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.pinned-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.pinned-message:hover {
+  background: #dfbe7910;
+}
+
+@media (width <= 760px) {
+  .pinned-strip {
+    padding: 0.5rem 0;
+  }
+
+  .pinned-message {
+    min-height: 7rem;
+    padding: 0.7rem;
+  }
+}

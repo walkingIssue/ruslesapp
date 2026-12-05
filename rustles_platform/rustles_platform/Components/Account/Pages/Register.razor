@@ -1,4 +1,4 @@
-﻿@page "/Account/Register"
+@page "/Account/Register"
 
 @using System.ComponentModel.DataAnnotations
 @using System.Text
@@ -19,15 +19,14 @@
 
 <PageTitle>Register</PageTitle>
 
-<h1>Register</h1>
+<h1>Join Rustles</h1>
+<p>A little closer to the people around you.</p>
 
 <div class="row">
     <div class="col-lg-6">
         <StatusMessage Message="@Message" />
         <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
             <DataAnnotationsValidator />
-            <h2>Create a new account.</h2>
-            <hr />
             <ValidationSummary class="text-danger" role="alert" />
             <div class="form-floating mb-3">
                 <InputText @bind-Value="Input.UserName" id="Input.UserName" class="form-control" aria-required="true" placeholder="rustler😁" />
@@ -76,8 +75,6 @@
     </div>
     <div class="col-lg-4 col-lg-offset-2">
         <section>
-            <h3>Use another service to register.</h3>
-            <hr />
             <ExternalLoginPicker />
         </section>
     </div>
