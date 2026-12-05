@@ -10,6 +10,15 @@ ROOTS = ["rustles_platform", "rustles.Infrastructure", "rustles.core", "rustles.
 EXTENSIONS = {".cs", ".razor", ".css", ".ts", ".js", ".csproj", ".json", ".mjs"}
 EXCLUDED = {"bin", "obj", "node_modules", "lib", ".dev"}
 errors = []
+# Catch orphan template trees as well as demo pages inside active projects.
+for name in ["Components", "Data", "Properties", "wwwroot", "rustles.application",
+             "rustles_solution.csproj", "rustles_solution.sln"]:
+    if (ROOT / name).exists():
+        errors.append(f"Removed template host reintroduced: {name}")
+for pattern in ["Counter.razor", "Weather.razor"]:
+    for path in ROOT.rglob(pattern):
+        if not EXCLUDED.intersection(path.relative_to(ROOT).parts):
+            errors.append(f"Template demo page reintroduced: {path.relative_to(ROOT)}")
 catalog = "\n".join(p.read_text() for p in DOCS.glob("*-files.md"))
 for directory in ROOTS:
     for path in (ROOT / directory).rglob("*"):

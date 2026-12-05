@@ -32,7 +32,7 @@ flowchart LR
   Identity --> SMTP[SMTP / local Mailpit]
 ```
 
-The active host is `rustles_platform/rustles_platform`; its browser project is the sibling `rustles_platform.Client`. `rustles.Infrastructure` owns persistence, `rustles.core` owns geospatial resolution, and `rustles.contracts` is the shared wire contract. The root host and `rustles.application` MAUI/older web hosts are historical, not launched by `dev.sh` or built by current CI.
+The active host is `rustles_platform/rustles_platform`; its browser project is the sibling `rustles_platform.Client`. `rustles.Infrastructure` owns persistence, `rustles.core` owns geospatial resolution, and `rustles.contracts` is the shared wire contract. The old root host and `rustles.application` MAUI/web hosts have been removed; Git history preserves them. `rustles.sln` is the canonical active solution.
 
 ## Reading order
 
@@ -42,4 +42,4 @@ The active host is `rustles_platform/rustles_platform`; its browser project is t
 4. [Location resolution](core.md)
 5. [Build, checks and development operations](operations.md)
 
-The linked catalogs list each first-party active source file, declared type and responsibility. Generated build output, bundled vendor libraries and binary data are described by ownership rather than copied into the catalog. Historical host source is outside the active catalog. `python3 scripts/check-architecture.py` checks that new active source files are documented.
+The linked catalogs list each first-party active source file, declared type and responsibility. Generated build output, bundled vendor libraries and binary data are described by ownership rather than copied into the catalog. Removed historical host source is available only in Git history. `python3 scripts/check-architecture.py` checks that new active source files are documented.

@@ -1,3 +1,5 @@
+> Historical reference: this host was removed. Source paths below refer to Git history, not the current checkout.
+
 # rustles.application Architecture
 
 ## Responsibility
