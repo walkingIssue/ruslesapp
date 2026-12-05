@@ -11,7 +11,7 @@ EXTENSIONS = {".cs", ".razor", ".css", ".ts", ".js", ".csproj", ".json", ".mjs"}
 EXCLUDED = {"bin", "obj", "node_modules", "lib", ".dev"}
 errors = []
 # Catch orphan template trees as well as demo pages inside active projects.
-for name in ["Components", "Data", "Properties", "wwwroot", "rustles.application",
+for name in ["Components", "Data", "Properties", "wwwroot", "rustles.application/rustles.application.Web",
              "rustles_solution.csproj", "rustles_solution.sln"]:
     if (ROOT / name).exists():
         errors.append(f"Removed template host reintroduced: {name}")

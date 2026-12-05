@@ -2,7 +2,7 @@
 
 Read README.md for setup and the active project map. The app is in development and is not deployed.
 
-- Work in `rustles_platform` for the active web app. The old root and `rustles.application` template hosts were removed; do not restore them.
+- Work in `rustles_platform` for the active web app. The root and old `rustles.application.Web` hosts were removed. Preserve the MAUI host and Shared Razor library under `rustles.application`.
 - Use `./dev.sh --no-seed` when existing local data matters. Plain `./dev.sh` intentionally resets and seeds the dedicated `.dev` database.
 - Build/test the affected projects or the canonical root `rustles.sln`. Normal checks are the platform and core test projects listed in README.md.
 - Keep changes focused. Open issues and design proposals are context, not permission to implement unrelated features.

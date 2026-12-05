@@ -32,7 +32,7 @@ flowchart LR
   Identity --> SMTP[SMTP / local Mailpit]
 ```
 
-The active host is `rustles_platform/rustles_platform`; its browser project is the sibling `rustles_platform.Client`. `rustles.Infrastructure` owns persistence, `rustles.core` owns geospatial resolution, and `rustles.contracts` is the shared wire contract. The old root host and `rustles.application` MAUI/web hosts have been removed; Git history preserves them. `rustles.sln` is the canonical active solution.
+The active host is `rustles_platform/rustles_platform`; its browser project is the sibling `rustles_platform.Client`. `rustles.Infrastructure` owns persistence, `rustles.core` owns geospatial resolution, and `rustles.contracts` is the shared wire contract. The old root host and `rustles.application.Web` host have been removed; Git history preserves them. The MAUI host and Shared Razor library remain as native-app infrastructure (see [MAUI](maui.md)). `rustles.sln` is the canonical active solution.
 
 ## Reading order
 

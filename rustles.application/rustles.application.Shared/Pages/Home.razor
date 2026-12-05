@@ -1,0 +1,8 @@
+@page "/"
+@using rustles.application.Shared.Services
+@inject IFormFactor FormFactor
+
+<PageTitle>Rustles</PageTitle>
+<h1>Rustles</h1>
+<p>The native shell is ready for shared Razor features.</p>
+<p>Running on @FormFactor.GetPlatform() · @FormFactor.GetFormFactor()</p>
