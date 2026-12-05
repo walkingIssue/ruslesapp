@@ -1,0 +1,20 @@
+@if (Entries.Count > 0)
+{
+<section class="pinned-strip" aria-label="Pinned active messages">
+    @foreach (var pinned in Entries)
+    {
+        <button class="pinned-message"
+                type="button"
+                @onclick="() => SelectReply.InvokeAsync(pinned.MessageId)">
+            <span class="pinned-kicker">In the spotlight</span>
+            <strong>@pinned.Title</strong>
+            <span class="pinned-body">@pinned.Body</span>
+            <span class="pinned-hint">Reply to this conversation ↗</span>
+        </button>
+    }
+</section>
+}
+@code {
+    [Parameter] public IReadOnlyList<ChatTranscriptEntry> Entries { get; set; } = [];
+    [Parameter] public EventCallback<Guid?> SelectReply { get; set; }
+}

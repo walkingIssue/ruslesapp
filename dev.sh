@@ -45,7 +45,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 cd "$root"
 dotnet build rustles_platform/rustles_platform/rustles_platform.csproj --nologo
-mail_id=$("$runtime" run -d --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 docker.io/axllent/mailpit:v1.27.10)
+mail_id=$("$runtime" run -d --rm --label "dev.rustles.checkout=$root" -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 docker.io/axllent/mailpit:v1.27.10)
 ready=false
 for ((attempt=0; attempt<60; attempt++)); do
   if curl -fsS http://127.0.0.1:8025/readyz >/dev/null 2>&1; then ready=true; break; fi
@@ -66,5 +66,5 @@ done
 [[ "$ready" == true ]] || { echo 'Application failed to become ready.' >&2; exit 1; }
 echo 'Rustles: http://localhost:5298 | Mail inbox: http://localhost:8025'
 echo 'Sample login (after default seed): mira@rustles.local / RustlesDev123!'
-echo 'Ctrl-C stops the app and mail container. Use ./dev.sh --no-seed to keep the database.'
+echo 'Ctrl-C stops the app and mail container; ./stop.sh also stops standalone previews/workers. Use ./dev.sh --no-seed to keep the database.'
 wait "$server_pid"

@@ -1,0 +1,87 @@
+.composer-card {
+  width: min(100%, 52rem);
+  align-self: center;
+  padding: 1rem 0 0.3rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.composer-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.composer-input {
+  width: 100%;
+  min-height: 3.5rem;
+  max-height: 9rem;
+  resize: vertical;
+  border-radius: 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #a3b5be40;
+  background: #ffffff05;
+  color: var(--text);
+  font: inherit;
+}
+
+.composer-input::placeholder {
+  color: var(--muted);
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.composer-meta {
+  display: flex;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.composer-state {
+  display: none;
+}
+
+.send-action {
+  border: 1px solid #dfbe7940;
+  border-radius: 1rem;
+  padding: 0.55rem 1.4rem;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+}
+
+.composer-reply-context {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: 2px solid var(--brand);
+  padding: 0.5rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.composer-reply-context p {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.composer-reply-context button {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+}
+
+@media (width <= 760px) {
+  .composer-shortcut {
+    display: none;
+  }
+}

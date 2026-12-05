@@ -1,0 +1,51 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<div class="transcript" @ref="_transcriptRef">
+    @if (!Entries.Any())
+    {
+        <div class="empty-transcript">
+            <p class="empty-title">The room is quiet for the moment.</p>
+            <p class="empty-copy">
+                @(IsHydrating
+                    ? "Catchup is still loading in."
+                    : "You are connected. The next message lands here.")
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="room-field">
+        @foreach (var entry in Entries)
+        {
+            <div class="room-message" @key="entry.MessageId" data-message-id="@entry.MessageId">
+            <ChatMessageBubble Entry="@entry"
+
+                               ReactionSelected="ReactionSelected"
+                               StartReply="StartReply"
+                               FocusReplyTarget="FocusReplyTarget"
+                               CanModerate="@CanModerate"
+                               DeleteMessage="DeleteMessage"
+                               BanAuthor="BanAuthor" />
+            </div>
+        }
+        </div>
+    }
+</div>
+@code {
+    private ElementReference _transcriptRef;
+    [Parameter] public IEnumerable<ChatTranscriptEntry> Entries { get; set; } = [];
+    [Parameter] public bool IsHydrating { get; set; }
+    [Parameter] public bool CanModerate { get; set; }
+    [Parameter] public EventCallback<ChatReactionSelection> ReactionSelected { get; set; }
+    [Parameter] public EventCallback<ChatTranscriptEntry> StartReply { get; set; }
+    [Parameter] public EventCallback<Guid?> FocusReplyTarget { get; set; }
+    [Parameter] public EventCallback<ChatTranscriptEntry> DeleteMessage { get; set; }
+    [Parameter] public EventCallback<ChatTranscriptEntry> BanAuthor { get; set; }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+        => await JS.InvokeVoidAsync("RustlesChat.layoutRoom", _transcriptRef);
+    public async ValueTask DisposeAsync()
+    {
+        try { await JS.InvokeVoidAsync("RustlesChat.disposeRoom", _transcriptRef); }
+        catch (JSDisconnectedException) { /* The browser has already disconnected. */ }
+    }
+}

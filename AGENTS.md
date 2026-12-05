@@ -11,3 +11,8 @@ Read README.md for setup and the active project map. The app is in development a
 - Do not commit credentials, local databases, generated rasters, build output or captured mail.
 - Describe changes to personal data, retention, authentication, external services or public policy in the PR. Keep policy/terms drafts marked as drafts; public devlogs remain human-authored.
 - Do not deploy or restore publishing automation unless explicitly requested.
+
+- Start code navigation at `docs/architecture/README.md`; update the relevant file catalog when adding or moving active source.
+- Frontend features belong under `Features/`; keep rendering, transport and pure browser algorithms separate. Run client `npm run lint`, `npm test`, and `python3 scripts/check-architecture.py` after frontend changes.
+
+- Every background service, preview, worker or container introduced for development must be covered by `stop.sh` in the same change. Use the checkout container label and extend process selection for new runtimes. Run `./stop.sh` when asked to shut down the project; preserve local database files.

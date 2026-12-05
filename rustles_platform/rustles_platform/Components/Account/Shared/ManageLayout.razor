@@ -1,17 +1,8 @@
-﻿@inherits LayoutComponentBase
-@layout rustles_platform.Client.Layout.MainLayout
+@inherits LayoutComponentBase
+@layout AccountLayout
 
-<h1>Manage your account</h1>
-
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-lg-3">
-            <ManageNavMenu />
-        </div>
-        <div class="col-lg-9">
-            @Body
-        </div>
-    </div>
+<h1>Your account</h1>
+<div class="manage-grid">
+    <nav aria-label="Account settings"><ManageNavMenu /></nav>
+    <section>@Body</section>
 </div>
