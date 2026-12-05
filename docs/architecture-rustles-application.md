@@ -1,3 +1,5 @@
+> Historical design reference: the MAUI/Shared scaffold is retained, but demos and the old web host were removed. See [current native scaffold](architecture/maui.md) for the supported boundary.
+
 # rustles.application Architecture
 
 ## Responsibility

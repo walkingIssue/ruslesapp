@@ -58,7 +58,7 @@ Launch locally, log in with a seeded account, allow location, wait for catchup, 
 - Connection recovery and queue retry classification have pre-existing edge cases. The room ledger is process-local; reconnecting a socket is not proof that durable room membership has been restored. Do not infer production readiness from local tests.
 - Existing policy/retention documents are drafts. The source catalog is an implementation map, not a privacy audit.
 
-Historical hosts, generated architecture snapshots, scorecards and older devlogs remain reference material. Use this guide and active source when they disagree; update the focused page and catalog when moving files. There is no mandatory generated closeout or devlog step.
+Obsolete web hosts have been removed and remain in Git history. MAUI and its Shared Razor library remain; their separate solution requires native workloads. Generated architecture snapshots, scorecards and older devlogs remain reference material. Use this guide and active source when they disagree; update the focused page and catalog when moving files. There is no mandatory generated closeout or devlog step.
 
 ## Stop the stack
 

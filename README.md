@@ -33,7 +33,7 @@ dotnet test rustles_platform.tests/rustles_platform.tests.csproj
 dotnet test rustles.core.tests/rustles.core.tests.csproj
 ```
 
-The web build invokes npm automatically. Restart `dev.sh --no-seed` after code edits; the launcher does not run hot reload. Avoid building the entire solution on Linux: it includes legacy templates and a MAUI host.
+The web build invokes npm automatically. Restart `dev.sh --no-seed` after code edits; the launcher does not run hot reload. The root `rustles.sln` contains the active projects and both test suites; the obsolete web template hosts have been removed.
 
 ## Where to work
 
@@ -42,7 +42,8 @@ The web build invokes npm automatically. Restart `dev.sh --no-seed` after code e
 - `rustles.Infrastructure`: EF Core models and migrations.
 - `rustles.core`: municipality/geospatial pipeline.
 - `rustles.contracts`: shared server/client contracts.
-- `rustles.application`, root `rustles_solution.csproj`, and `core`: older hosts/prototypes; not required by the launcher.
+- `rustles.application`: retained MAUI BlazorWebView host and Shared Razor library; see [native scaffold](docs/architecture/maui.md).
+- `rustles.sln`: canonical web solution for the active projects. Removed template hosts remain available in Git history.
 
 See [docs](docs/README.md) for the reduced reading path and historical references. CI builds and tests; AI documentation reviews, generated publishing PRs and website dispatches have been retired. There is no supported production deployment script. Deployment will be designed again after the next feature/integration work.
 
